@@ -39,6 +39,20 @@
           <p class="hero-lead">
             Yahan aapko <strong>WHATWG</strong> (HTML Living Standard), <strong>W3C</strong> (Modern CSS), aur <strong>TC39</strong> (ES2025/ES2026 + Temporal) ke sabse latest features milenge — Hinglish explanation, live mobile demos, aur real GitHub issues ke saath.
           </p>
+          <div class="btn-row" style="margin-block-start: 1rem;">
+            <button
+              id="open-short-summary-btn"
+              class="btn btn-primary"
+              type="button"
+              commandfor="short-summary-dialog"
+              command="show-modal"
+            >
+              30-Sec Short Summary (HTML · CSS · JS)
+            </button>
+            <button class="btn" type="button" data-jump-tab="panel-community">
+              Seedha Form Issues Par Jayein →
+            </button>
+          </div>
         </div>
 
         <aside class="checkup-summary" aria-label="Live browser compatibility checkup">
@@ -979,6 +993,49 @@ customElements.define('spec-badge', SpecBadge);</pre>
         <button class="btn btn-primary" type="submit">Close Demo Modal</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- 30-Second Adhunik Web Short Summary Dialog -->
+  <dialog id="short-summary-dialog" class="native-dialog" closedby="any" style="inline-size: min(94vw, 38rem); max-block-size: 85dvh; overflow-y: auto;" aria-labelledby="summary-dialog-heading">
+    <h2 id="summary-dialog-heading" class="card-title">Aaj Ka Adhunik Web — 30-Sec Short Summary</h2>
+    <p class="card-desc">HTML, CSS aur JS pehle se kitna badal chuka hai — Next.js aur Forms ke kaam ke hisaab se short summary:</p>
+
+    <div class="demo-form-grid" style="margin-block: 0.9rem;">
+      <div class="mini-stat">
+        <div class="mini-stat-label">1. Adhunik HTML (WHATWG)</div>
+        <p class="card-desc" style="margin-block-start: 0.3rem;">
+          <strong>Pehle:</strong> Modals, dropdowns, tooltips aur accordions ke liye <code>&lt;div&gt;</code> + heavy JavaScript likhna padta tha.<br />
+          <strong>Aaj:</strong> Native <code>&lt;dialog closedby="any"&gt;</code>, <code>popover="auto|hint"</code>, <code>commandfor</code>, <code>&lt;details name&gt;</code>, <code>&lt;search&gt;</code> aur <code>appearance: base-select</code> bina extra JS ke kaam karte hain.
+        </p>
+      </div>
+
+      <div class="mini-stat">
+        <div class="mini-stat-label">2. Adhunik CSS (W3C)</div>
+        <p class="card-desc" style="margin-block-start: 0.3rem;">
+          <strong>Pehle:</strong> Sirf media queries, Sass loops, aur input auto-grow / tooltip position ke liye JS plugins lagte the.<br />
+          <strong>Aaj:</strong> <code>@container</code>, <code>:has()</code> parent selector, <code>Anchor Positioning</code>, <code>if()</code>, <code>field-sizing: content</code>, <code>:user-invalid</code> aur <code>oklch()</code> sab native CSS me hai!
+        </p>
+      </div>
+
+      <div class="mini-stat">
+        <div class="mini-stat-label">3. Adhunik JavaScript (TC39 ES2025/2026)</div>
+        <p class="card-desc" style="margin-block-start: 0.3rem;">
+          <strong>Pehle:</strong> Moment/Day.js, Lodash <code>groupBy</code>, aur manual regex escaping packages dalne padte the.<br />
+          <strong>Aaj:</strong> Stage-4 <code>Temporal</code> (Date replacement), <code>Object.groupBy()</code>, <code>Set</code> math methods, lazy <code>Iterator</code> helpers, <code>RegExp.escape()</code> aur <code>Error.isError()</code> built-in aa gaye hain.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-row" style="justify-content: space-between;">
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" data-jump-tab="panel-whatwg">HTML Lab</button>
+        <button class="btn btn-ghost" type="button" data-jump-tab="panel-w3c">CSS Lab</button>
+        <button class="btn btn-ghost" type="button" data-jump-tab="panel-js">JS Lab</button>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-primary" type="submit">Close</button>
+      </form>
+    </div>
   </dialog>
 
   <script type="module" src="js/app.js"></script>

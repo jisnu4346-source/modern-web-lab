@@ -190,11 +190,37 @@ function initCopyButtons() {
   }
 }
 
+function initShortSummary() {
+  const modal = document.getElementById('short-summary-dialog');
+  const openBtn = document.getElementById('open-short-summary-btn');
+  const hasInvokerCommands = 'commandForElement' in HTMLButtonElement.prototype;
+
+  if (modal && openBtn) {
+    openBtn.addEventListener('click', () => {
+      if (!hasInvokerCommands && !modal.open) {
+        modal.showModal();
+      }
+    });
+  }
+
+  const jumpBtns = document.querySelectorAll('[data-jump-tab]');
+  for (const btn of jumpBtns) {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.jumpTab;
+      if (modal?.open) modal.close();
+      const tabBtn = document.querySelector(`.tab-btn[data-tab-target="${targetId}"]`);
+      tabBtn?.click();
+      tabBtn?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   runBrowserCheckup();
   initTabs();
   initThemeToggle();
   initCopyButtons();
+  initShortSummary();
   initHtmlLab();
   initCssLab();
   initJsLab();
