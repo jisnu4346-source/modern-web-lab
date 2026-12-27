@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Modern Web Lab showcasing latest WHATWG HTML Living Standard, W3C CSS, and Modern ECMAScript features with live browser capability checkup." />
+  <title>Modern Web Lab — WHATWG, W3C &amp; Modern JS Playground</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6e6e'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23f7f5f0'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to interactive labs</a>
+
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Modern Web Lab</span>
+        <span class="brand-tag">WHATWG · W3C · ES2025</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="btn btn-ghost" type="button">Theme: Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="app-main">
+    <section class="hero" id="top">
+      <div class="shell hero-layout">
+        <div>
+          <p class="hero-eyebrow">Zero-Build Standard Architecture</p>
+          <h1 class="hero-title">Latest HTML, CSS &amp; JavaScript — tested live on your browser.</h1>
+          <p class="hero-lead">
+            Built with clean semantic HTML5/WHATWG Living Standard, W3C CSS Level 4/5, and native ES Modules — no bundler required. Open it on mobile or desktop to verify live standards support.
+          </p>
+        </div>
+
+        <aside class="checkup-summary" aria-label="Live browser compatibility checkup">
+          <div class="checkup-header">
+            <span class="checkup-title">Your Browser Standards Checkup</span>
+            <span id="checkup-score" class="checkup-score">Checking…</span>
+          </div>
+          <div id="checkup-pills" class="checkup-pills" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <main class="shell">
+      <nav class="lab-nav-wrap" aria-label="Standards labs">
+        <div class="lab-tabs" role="tablist">
+          <button
+            id="tab-whatwg"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-whatwg"
+            data-tab-target="panel-whatwg"
+          >
+            WHATWG HTML
+          </button>
+          <button
+            id="tab-w3c"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-w3c"
+            data-tab-target="panel-w3c"
+          >
+            W3C Modern CSS
+          </button>
+          <button
+            id="tab-js"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-js"
+            data-tab-target="panel-js"
+          >
+            Modern JS &amp; Components
+          </button>
+        </div>
+      </nav>
+
+      <div class="lab-stage">
+        <!-- ==================== PANEL 1: WHATWG HTML ==================== -->
+        <section id="panel-whatwg" class="lab-panel" role="tabpanel" aria-labelledby="tab-whatwg">
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-heading">WHATWG HTML Living Standard</h2>
+              <p class="panel-sub">Native browser primitives like Popover API, accessible Dialog modals, background locking with <code>inert</code>, exclusive accordions, and the <code>&lt;search&gt;</code> landmark.</p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Card 1: Popover API -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">WHATWG · Popover API</span>
+                  <h3 class="card-title">Zero-JS Light-Dismiss Popover &amp; Toast</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Uses native <code>popover="auto"</code> and <code>popovertarget</code> attributes in HTML with CSS <code>@starting-style</code> entry transitions. Click outside or press Esc to auto-dismiss.
+              </p>
+              <div class="btn-row">
+                <button
+                  id="open-auto-popover-btn"
+                  class="btn btn-primary"
+                  type="button"
+                  popovertarget="auto-menu-popover"
+                >
+                  Toggle Auto Popover
+                </button>
+                <button id="show-toast-btn" class="btn" type="button">
+                  Trigger Manual Toast
+                </button>
+              </div>
+              <div class="code-box">
+                <div class="code-header">
+                  <span>HTML Markup</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-popover">Copy</button>
+                </div>
+                <pre id="code-popover">&lt;button popovertarget="menu"&gt;Open&lt;/button&gt;
+&lt;div id="menu" popover="auto"&gt;
+  Light-dismiss native top-layer UI
+&lt;/div&gt;</pre>
+              </div>
+            </article>
+
+            <!-- Card 2: Native <dialog> + inert -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">WHATWG · &lt;dialog&gt; &amp; inert</span>
+                  <h3 class="card-title">Top-Layer Modal + Background Inert Lock</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Opens a native modal using <code>showModal()</code>, sets <code>appShell.inert = true</code> on the page behind it, and reads <code>modal.returnValue</code> on submit.
+              </p>
+              <div class="btn-row">
+                <button id="open-dialog-btn" class="btn btn-warm" type="button">
+                  Launch Native &lt;dialog&gt;
+                </button>
+              </div>
+              <p id="dialog-result" class="result-banner" aria-live="polite">
+                No dialog submitted yet — click the button above to test.
+              </p>
+              <div class="code-box">
+                <div class="code-header">
+                  <span>JS + HTML</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-dialog">Copy</button>
+                </div>
+                <pre id="code-dialog">main.inert = true;
+dialog.showModal();
+// On close: main.inert = false;</pre>
+              </div>
+            </article>
+
+            <!-- Card 3: <search> + Exclusive <details name="..."> -->
+            <article class="lab-card is-wide">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">WHATWG · &lt;search&gt; &amp; &lt;details name&gt;</span>
+                  <h3 class="card-title">Semantic Search Landmark + Exclusive Native Accordion</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Every <code>&lt;details name="whatwg-faq"&gt;</code> shares the same group name, so opening one automatically closes the others with zero accordion JavaScript. Filter them via the native <code>&lt;search&gt;</code> element.
+              </p>
+
+              <search class="btn-row" style="justify-content: space-between;">
+                <label class="sr-only" for="whatwg-search">Filter WHATWG specs</label>
+                <input
+                  id="whatwg-search"
+                  class="input-field"
+                  type="search"
+                  placeholder="Filter specs (e.g. popover, dialog, inert, search)..."
+                  style="max-inline-size: 28rem;"
+                />
+                <output id="search-match-count" for="whatwg-search" class="spec-label">4/4 specs</output>
+              </search>
+
+              <div id="whatwg-accordion" class="accordion-stack">
+                <details class="spec-details" name="whatwg-faq" open>
+                  <summary>1. Exclusive &lt;details name="..."&gt; Accordion</summary>
+                  <div class="details-body">
+                    Added to the WHATWG HTML Living Standard so multiple <code>&lt;details&gt;</code> elements with the same <code>name</code> attribute act as a single-open accordion natively.
+                  </div>
+                </details>
+                <details class="spec-details" name="whatwg-faq">
+                  <summary>2. &lt;search&gt; Landmark Element</summary>
+                  <div class="details-body">
+                    Replaces <code>&lt;div role="search"&gt;</code> with a first-class semantic HTML container specifically for search and filtering controls.
+                  </div>
+                </details>
+                <details class="spec-details" name="whatwg-faq">
+                  <summary>3. Popover Attribute (popover="auto" | "manual")</summary>
+                  <div class="details-body">
+                    Promotes tooltips, menus, and toasts into the browser top layer automatically, avoiding z-index wars and enabling Escape / outside-click dismissal.
+                  </div>
+                </details>
+                <details class="spec-details" name="whatwg-faq">
+                  <summary>4. Global inert Attribute</summary>
+                  <div class="details-body">
+                    Makes an entire subtree non-interactive and hidden from assistive technology and tab focus while modals or drawers are active.
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 2: W3C MODERN CSS ==================== -->
+        <section id="panel-w3c" class="lab-panel" role="tabpanel" aria-labelledby="tab-w3c" hidden>
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-heading">W3C Modern CSS Architecture</h2>
+              <p class="panel-sub">Component-driven responsiveness using <code>@container</code>, parent selection with <code>:has()</code>, cascade <code>@layer</code>, and perceptual color mixing via <code>oklch()</code> + <code>color-mix()</code>.</p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Card 1: @container Queries -->
+            <article class="lab-card is-wide">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">W3C · CSS Containment Level 3 (@container)</span>
+                  <h3 class="card-title">Interactive Component Container Query Resizer</h3>
+                </div>
+                <span id="cq-mode-label" class="spec-label">3-col editorial</span>
+              </div>
+              <p class="card-desc">
+                Drag the slider to change the box width. The card adapts purely using <code>@container preview-box (min-width: ...)</code> — no viewport media queries involved.
+              </p>
+
+              <div class="btn-row">
+                <label for="cq-width-slider" class="spec-label">Container Width: <strong id="cq-width-value">640px</strong></label>
+                <input id="cq-width-slider" class="range-control" type="range" min="260" max="680" value="640" />
+              </div>
+
+              <div class="cq-wrapper">
+                <div id="cq-stage" class="cq-stage">
+                  <div class="cq-card">
+                    <div class="cq-swatch">@container preview-box</div>
+                    <div>
+                      <strong>Fluid Component Card</strong>
+                      <p class="card-desc">Stacks at &lt;420px, splits 2-column at 420px, expands to 3-column layout at 560px+.</p>
+                    </div>
+                    <button class="btn btn-primary" type="button">Inspect</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: :has() Parent Selector -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">W3C · Selectors Level 4 (:has())</span>
+                  <h3 class="card-title">Pure CSS Parent-Aware Styling</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Zero JavaScript event listeners here — toggling the checkboxes causes the outer container to restyle itself via <code>.has-studio:has(input:checked)</code>.
+              </p>
+
+              <div class="has-studio">
+                <strong>Parent Container Preview</strong>
+                <p class="card-desc">Watch border, background, elevation shadow, and font change cleanly via CSS only.</p>
+                <div class="check-pill-row">
+                  <label class="check-pill">
+                    <input type="checkbox" name="mode-urgent" />
+                    Warm Accent
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" name="mode-elevate" />
+                    Elevate Shadow
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" name="mode-mono" />
+                    Monospace
+                  </label>
+                </div>
+              </div>
+
+              <div class="code-box">
+                <div class="code-header">
+                  <span>CSS Rule</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-has">Copy</button>
+                </div>
+                <pre id="code-has">.card:has(input[name="mode-urgent"]:checked) {
+  border-color: var(--accent-warm);
+  background: var(--accent-warm-soft);
+}</pre>
+              </div>
+            </article>
+
+            <!-- Card 3: OKLCH + color-mix() -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">W3C · CSS Color Level 4 &amp; 5</span>
+                  <h3 class="card-title">Perceptual OKLCH + color-mix() Studio</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Adjust hue and mix percentage to compute accessible tints and shades directly in CSS without Sass or build tools.
+              </p>
+
+              <div>
+                <label for="oklch-hue-slider" class="spec-label">Hue: <strong id="oklch-hue-value">185deg</strong></label>
+                <input id="oklch-hue-slider" class="range-control" type="range" min="0" max="360" value="185" />
+                <label for="oklch-mix-slider" class="spec-label">White Mix Ratio: <strong id="oklch-mix-value">65%</strong></label>
+                <input id="oklch-mix-slider" class="range-control" type="range" min="20" max="90" value="65" />
+              </div>
+
+              <div class="oklch-preview">
+                <div id="swatch-base" class="swatch-tile">Base OKLCH</div>
+                <div id="swatch-mix" class="swatch-tile">color-mix Tint</div>
+                <div id="swatch-dark" class="swatch-tile">color-mix Shade</div>
+              </div>
+
+              <div class="code-box">
+                <div class="code-header">
+                  <span>Live Computed CSS</span>
+                  <button class="copy-btn" type="button" data-copy-target="oklch-live-code">Copy</button>
+                </div>
+                <pre id="oklch-live-code"></pre>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 3: MODERN JS & WEB COMPONENTS ==================== -->
+        <section id="panel-js" class="lab-panel" role="tabpanel" aria-labelledby="tab-js" hidden>
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-heading">Modern ECMAScript &amp; Web APIs</h2>
+              <p class="panel-sub">Encapsulated Web Components with Shadow DOM, ES2024/2025 <code>Object.groupBy()</code> &amp; <code>Set</code> operations, <code>structuredClone()</code>, and <code>Intl</code> formatting.</p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Card 1: Set Methods & Object.groupBy -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">ECMA-262 · ES2024 &amp; ES2025</span>
+                  <h3 class="card-title">Live Set Operations &amp; Object.groupBy()</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Toggle specs in your active stack to compute <code>Set.prototype.intersection()</code>, <code>difference()</code> against a core preset, and grouped counts via <code>Object.groupBy()</code>.
+              </p>
+
+              <div class="chip-toggle-group" role="group" aria-label="Toggle active web standards">
+                <button class="tag-toggle" type="button" data-spec-item="Popover API">Popover API</button>
+                <button class="tag-toggle" type="button" data-spec-item="<dialog>">&lt;dialog&gt;</button>
+                <button class="tag-toggle" type="button" data-spec-item="<search>">&lt;search&gt;</button>
+                <button class="tag-toggle" type="button" data-spec-item="@container">@container</button>
+                <button class="tag-toggle" type="button" data-spec-item=":has()">:has()</button>
+                <button class="tag-toggle" type="button" data-spec-item="color-mix()">color-mix()</button>
+                <button class="tag-toggle" type="button" data-spec-item="Object.groupBy">Object.groupBy</button>
+                <button class="tag-toggle" type="button" data-spec-item="Set.intersection">Set.intersection</button>
+              </div>
+
+              <div class="output-grid">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Intersection with Preset</div>
+                  <div id="set-intersection-out" class="mini-stat-val">—</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Missing from Preset</div>
+                  <div id="set-difference-out" class="mini-stat-val">—</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Object.groupBy() Count</div>
+                  <div id="groupby-out" class="mini-stat-val">—</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Custom Element + Shadow DOM + structuredClone + Intl -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">WHATWG · Custom Elements &amp; Shadow DOM</span>
+                  <h3 class="card-title">&lt;spec-badge&gt; Web Component + Intl</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                A framework-free reusable HTML tag defined with <code>customElements.define()</code>, Shadow DOM encapsulation, <code>&lt;slot&gt;</code>, and reactive <code>observedAttributes</code>.
+              </p>
+
+              <div class="btn-row">
+                <spec-badge id="live-spec-badge" standard="WHATWG">HTML Living Standard</spec-badge>
+                <button id="cycle-badge-btn" class="btn btn-primary" type="button">
+                  Mutate via structuredClone()
+                </button>
+              </div>
+
+              <p id="intl-output" class="result-banner"></p>
+
+              <div class="code-box">
+                <div class="code-header">
+                  <span>Custom Element JS</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-wc">Copy</button>
+                </div>
+                <pre id="code-wc">class SpecBadge extends HTMLElement {
+  static observedAttributes = ['standard'];
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
+}
+customElements.define('spec-badge', SpecBadge);</pre>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-bar">
+        <span>Modern Web Lab • Standard multi-file HTML / CSS / ES Modules</span>
+        <span>Ready for GitHub Pages, Acode, and Termux <code>http.server</code></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Native WHATWG Top-Layer Popovers -->
+  <div id="auto-menu-popover" class="popover-auto-card" popover="auto">
+    <strong>Native Auto Popover</strong>
+    <p class="card-desc" style="margin-block: 0.4rem 0.75rem;">
+      Rendered in the browser top layer using <code>popover="auto"</code>. Tap anywhere outside or press <kbd>Esc</kbd> to dismiss.
+    </p>
+    <button class="btn" type="button" popovertarget="auto-menu-popover" popovertargetaction="hide">
+      Close Popover
+    </button>
+  </div>
+
+  <div id="manual-toast" class="popover-toast" popover="manual" role="status">
+    Manual Popover Toast — stays visible until closed or timed out.
+  </div>
+
+  <!-- Native WHATWG <dialog> Modal -->
+  <dialog id="spec-dialog" class="native-dialog" aria-labelledby="dialog-heading">
+    <h2 id="dialog-heading" class="card-title">Log a Web Standard Note</h2>
+    <p class="card-desc">Background page is locked with <code>inert</code> while this native modal is open.</p>
+
+    <form id="dialog-form" method="dialog" class="dialog-form">
+      <label>
+        <span class="spec-label">Feature Name</span>
+        <input class="input-field" name="specName" type="text" required placeholder="e.g. Popover API or @container" />
+      </label>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button id="cancel-dialog-btn" class="btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" value="saved">Save via method="dialog"</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

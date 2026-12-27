@@ -1,0 +1,86 @@
+/* ==========================================================================
+   W3C CSS Cascade Layers & Design Tokens
+   Uses: @layer, color-scheme, light-dark(), oklch(), color-mix(), clamp()
+   ========================================================================== */
+
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Typography */
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Fluid Type Scale */
+    --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+    --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+    --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --text-lg: clamp(1.125rem, 1.06rem + 0.35vw, 1.3125rem);
+    --text-xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+    --text-hero: clamp(2.1rem, 1.55rem + 2.6vw, 3.4rem);
+
+    /* OKLCH Palette with W3C light-dark() */
+    --bg-canvas: light-dark(oklch(0.975 0.008 85), oklch(0.16 0.012 240));
+    --bg-surface: light-dark(oklch(0.995 0.003 85), oklch(0.205 0.014 240));
+    --bg-subtle: light-dark(oklch(0.945 0.01 85), oklch(0.25 0.016 240));
+    --bg-code: light-dark(oklch(0.21 0.015 240), oklch(0.13 0.012 240));
+
+    --text-primary: light-dark(oklch(0.21 0.016 245), oklch(0.94 0.008 85));
+    --text-secondary: light-dark(oklch(0.45 0.016 245), oklch(0.74 0.012 240));
+    --text-on-accent: oklch(0.99 0.004 85);
+    --text-code: oklch(0.92 0.015 210);
+
+    /* Editorial Ocean Teal + Terracotta Accents (Zero purple-on-dark) */
+    --accent: light-dark(oklch(0.49 0.11 185), oklch(0.68 0.12 185));
+    --accent-soft: color-mix(in oklch, var(--accent) 13%, transparent);
+    --accent-warm: light-dark(oklch(0.57 0.16 34), oklch(0.69 0.15 36));
+    --accent-warm-soft: color-mix(in oklch, var(--accent-warm) 14%, transparent);
+
+    --status-ok: light-dark(oklch(0.52 0.14 152), oklch(0.71 0.14 152));
+    --status-ok-soft: color-mix(in oklch, var(--status-ok) 14%, transparent);
+    --status-warn: light-dark(oklch(0.62 0.15 72), oklch(0.76 0.14 75));
+    --status-warn-soft: color-mix(in oklch, var(--status-warn) 15%, transparent);
+
+    --border-hairline: light-dark(oklch(0.87 0.012 85), oklch(0.31 0.016 240));
+    --border-strong: light-dark(oklch(0.74 0.016 85), oklch(0.44 0.02 240));
+
+    /* Spacing & Radii */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999px;
+
+    /* Elevation */
+    --shadow-sm: light-dark(
+      0 1px 2px oklch(0.2 0.02 240 / 0.06),
+      0 1px 2px oklch(0.05 0.01 240 / 0.35)
+    );
+    --shadow-md: light-dark(
+      0 10px 30px -10px oklch(0.22 0.02 240 / 0.12),
+      0 12px 32px -10px oklch(0.03 0.01 240 / 0.55)
+    );
+
+    --container-max: 72rem;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Explicit manual theme override via [data-theme] */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
