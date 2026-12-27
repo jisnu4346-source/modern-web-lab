@@ -96,7 +96,7 @@
             aria-controls="panel-community"
             data-tab-target="panel-community"
           >
-            GitHub Issues &amp; Community
+            Form Issues &amp; Community
           </button>
         </div>
       </nav>
@@ -623,80 +623,278 @@ customElements.define('spec-badge', SpecBadge);</pre>
           </div>
         </section>
 
-        <!-- ==================== PANEL 4: COMMUNITY & GITHUB ISSUES ==================== -->
+        <!-- ==================== PANEL 4: FORM ISSUES & COMMUNITY ==================== -->
         <section id="panel-community" class="lab-panel" role="tabpanel" aria-labelledby="tab-community" hidden>
           <div class="panel-intro">
             <div>
-              <h2 class="panel-heading">Live GitHub Issues &amp; Community Contribution Lab</h2>
-              <p class="panel-sub">Duniya ke sabse latest open spec issues (<code>whatwg/html</code>, <code>w3c/csswg-drafts</code>, <code>tc39/ecma262</code>) ko phone se test karein aur community ko real-world feedback dekar help karein.</p>
+              <h2 class="panel-heading">Form-Focused GitHub Issues &amp; Safe Demo Lab</h2>
+              <p class="panel-sub">Kyunki real projects me sabse zyada kaam <strong>Forms</strong> par hota hai — yahan <strong>HTML</strong> (tags/attributes), <strong>CSS</strong> (form selectors/values), aur <strong>JS</strong> (regex/validation) ke real GitHub issues aur safe local demo forms alag-alag 3 sub-tabs me hain.</p>
             </div>
           </div>
 
-          <div class="lab-grid">
-            <!-- Repro 1: WHATWG #13510 -->
-            <article class="lab-card">
-              <div class="card-head">
-                <div>
-                  <span class="spec-label">Mobile Repro · whatwg/html#13510</span>
-                  <h3 class="card-title">Clipped Container Lazy-Load Test</h3>
-                </div>
-              </div>
-              <p class="card-desc">
-                Is issue par discussion hai ki agar koi element <code>overflow: hidden</code> container ke bahar clip ho, toh browser uski visibility kab detect karta hai. Niche button dabake apne mobile browser ka behavior dekhein:
-              </p>
-              <div id="repro-clip-box" class="clipped-repro-box">
-                <strong>Overflow: Hidden Container</strong>
-                <div id="repro-clip-target" class="clipped-repro-inner">
-                  Main clipped zone ke andar hoon — expand hone par visible ho jaunga!
-                </div>
-              </div>
-              <div class="btn-row">
-                <button id="toggle-clip-btn" class="btn btn-primary" type="button">Clip Box Expand Karein</button>
-              </div>
-              <p id="repro-clip-result" class="result-banner" aria-live="polite"></p>
-            </article>
+          <!-- 3 Sub-Tabs inside Issues Tab -->
+          <div class="subtab-bar" role="tablist" aria-label="Form issue categories">
+            <button
+              id="subtab-html-forms"
+              class="subtab-btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="subpanel-html-forms"
+              data-subtab-target="subpanel-html-forms"
+            >
+              1. HTML Form Issues (Tags &amp; Props)
+            </button>
+            <button
+              id="subtab-css-forms"
+              class="subtab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="subpanel-css-forms"
+              data-subtab-target="subpanel-css-forms"
+            >
+              2. CSS Form Issues (Attrs &amp; Values)
+            </button>
+            <button
+              id="subtab-js-forms"
+              class="subtab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="subpanel-js-forms"
+              data-subtab-target="subpanel-js-forms"
+            >
+              3. JS Form Issues (RegExp &amp; Validation)
+            </button>
+          </div>
 
-            <!-- Repro 2: TC39 #4108 + How to Contribute -->
-            <article class="lab-card">
-              <div class="card-head">
-                <div>
-                  <span class="spec-label">Mobile Repro · tc39/ecma262#4108</span>
-                  <h3 class="card-title">Promise Combinator + Community Help Guide</h3>
+          <!-- SUB-TAB 1: HTML FORM ISSUES -->
+          <div id="subpanel-html-forms" class="subtab-panel" role="tabpanel" aria-labelledby="subtab-html-forms">
+            <div class="lab-grid">
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">Safe HTML Demo Form (No Server/DB)</span>
+                    <h3 class="card-title">label for, autofocus, maxlength &amp; &lt;fieldset disabled&gt;</h3>
+                  </div>
                 </div>
-              </div>
-              <p class="card-desc">
-                Apne phone ke JS engine par <code>Promise.all</code> callback edge-case test karein — aur dekhein ki aap GitHub standards community ki madad kaise kar sakte ho:
-              </p>
-              <div class="btn-row">
-                <button id="run-promise-repro-btn" class="btn btn-warm" type="button">Run TC39 #4108 Test</button>
-              </div>
-              <p id="promise-repro-out" class="result-banner" aria-live="polite">Button dabake apne browser engine ka result dekhein.</p>
-              <div class="mini-stat">
-                <div class="mini-stat-label">Aap Community Ki Help Kaise Kar Sakte Ho?</div>
-                <p class="card-desc" style="margin-block-start: 0.35rem;">
-                  1. Upar Checkup ya Repro test chalayein aur dekhein Android Chrome vs Safari par kya difference aata hai.<br />
-                  2. Niche issue link kholkar apna <strong>Browser Name + Version + Mobile OS</strong> aur exact behavior comment karein.<br />
-                  3. Chote minimal HTML repro banake spec authors ko real mobile bug dikhane me help karein!
+                <p class="card-desc">
+                  Yeh local demo form hai — submit karne par koi data server/DB par nahi jata. Niche <code>&lt;label for&gt;</code>, <code>maxlength="24"</code>, aur <code>&lt;fieldset&gt;</code> group disable toggle test karein:
                 </p>
-              </div>
-            </article>
 
-            <!-- Live GitHub Issues Feed -->
-            <article class="lab-card is-wide">
-              <div class="card-head">
-                <div>
-                  <span class="spec-label">GitHub Standards Tracker · Dec 2026</span>
-                  <h3 class="card-title">WHATWG, W3C &amp; TC39 Ke Latest Open Issues</h3>
+                <form id="demo-html-form" class="demo-form-grid">
+                  <div class="form-field-row">
+                    <label class="form-label" for="html-demo-name">Full Name (<code>label for</code> + <code>maxlength="24"</code>)</label>
+                    <input
+                      id="html-demo-name"
+                      name="fullName"
+                      class="input-field"
+                      type="text"
+                      maxlength="24"
+                      required
+                      autocomplete="name"
+                      placeholder="Apna naam type karein (max 24 chars)"
+                    />
+                    <output id="html-demo-charcount" for="html-demo-name" class="spec-label">0/24 chars</output>
+                  </div>
+
+                  <fieldset id="html-demo-fieldset" class="form-fieldset">
+                    <legend>&lt;fieldset&gt; Form Group (Account Details)</legend>
+                    <div class="form-field-row">
+                      <label class="form-label" for="html-demo-email">Email (<code>autocomplete="email"</code>)</label>
+                      <input
+                        id="html-demo-email"
+                        name="email"
+                        class="input-field"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        placeholder="user@example.com"
+                      />
+                    </div>
+                  </fieldset>
+
+                  <div class="btn-row">
+                    <button id="focus-html-name-btn" class="btn" type="button">Test Focus / Autofocus</button>
+                    <button id="toggle-fieldset-btn" class="btn" type="button">Disable &lt;fieldset&gt; Group</button>
+                    <button class="btn btn-primary" type="submit">Safe Demo Submit</button>
+                  </div>
+                </form>
+
+                <p id="html-form-output" class="result-banner" aria-live="polite">
+                  Submit dabakar locally FormData JSON output dekhein.
+                </p>
+              </article>
+
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">whatwg/html · Open Form Issues</span>
+                    <h3 class="card-title">HTML Form Tags &amp; Attributes Issues</h3>
+                  </div>
+                  <button id="refresh-html-issues-btn" class="btn btn-primary" type="button">Refresh Live</button>
                 </div>
-                <button id="fetch-live-issues-btn" class="btn btn-primary" type="button">
-                  Refresh Live from GitHub API
-                </button>
-              </div>
-              <p id="live-fetch-status" class="card-desc">
-                Niche real open GitHub issues listed hain (updated Dec 2026). Chahein toh "Refresh Live" dabake GitHub API se abhi ka live feed bhi pull kar sakte ho.
-              </p>
-              <div id="community-issue-list" class="issue-list"></div>
-            </article>
+                <p id="html-issues-status" class="card-desc">
+                  <code>&lt;form disabled&gt;</code>, <code>&lt;fieldset required&gt;</code>, <code>autofocus</code>, <code>&lt;field-array&gt;</code> aur <code>autocomplete</code> se jude real WHATWG GitHub issues:
+                </p>
+                <div id="html-form-issues-list" class="issue-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: CSS FORM ISSUES -->
+          <div id="subpanel-css-forms" class="subtab-panel" role="tabpanel" aria-labelledby="subtab-css-forms" hidden>
+            <div class="lab-grid">
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">Safe CSS Form Demo (No Server/DB)</span>
+                    <h3 class="card-title">field-sizing: content, :user-invalid &amp; accent-color</h3>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Modern CSS form styling: likhte hi box khud bada hota hai (<code>field-sizing: content</code>), aur galat input par error sirf user ke type/blur karne ke baad dikhta hai (<code>:user-invalid</code>).
+                </p>
+
+                <p id="css-form-support" class="result-banner">Checking CSS form features...</p>
+
+                <form id="demo-css-form" class="demo-form-grid">
+                  <div class="form-field-row">
+                    <label class="form-label" for="css-demo-code">Project Code (<code>:user-valid</code> / <code>:user-invalid</code> — min 4 chars)</label>
+                    <input
+                      id="css-demo-code"
+                      name="projectCode"
+                      class="input-field field-auto-grow css-validated-input"
+                      type="text"
+                      minlength="4"
+                      required
+                      placeholder="Type 4+ chars, phir bahar tap karein"
+                    />
+                  </div>
+
+                  <div class="form-field-row">
+                    <label class="form-label" for="css-demo-bio">Auto-Growing Notes (<code>field-sizing: content</code>)</label>
+                    <textarea
+                      id="css-demo-bio"
+                      name="notes"
+                      class="input-field field-auto-grow"
+                      placeholder="2-3 lines likh kar dekhein — textarea khud lamba hoga..."
+                    ></textarea>
+                  </div>
+
+                  <div class="accent-form-controls">
+                    <label class="form-label" style="display:inline-flex;align-items:center;gap:0.4rem;">
+                      <input type="checkbox" name="agree" checked />
+                      <code>accent-color</code> Checkbox
+                    </label>
+                    <label class="form-label" style="display:inline-flex;align-items:center;gap:0.4rem;">
+                      <input type="radio" name="plan" value="free" checked />
+                      Radio Demo
+                    </label>
+                  </div>
+
+                  <div class="btn-row">
+                    <button class="btn btn-primary" type="submit">Validate CSS Form</button>
+                  </div>
+                </form>
+
+                <p id="css-form-output" class="result-banner" aria-live="polite">
+                  Upar field test karke submit dabayein.
+                </p>
+              </article>
+
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">w3c/csswg-drafts · css-forms-1</span>
+                    <h3 class="card-title">CSS Form Properties, Styling &amp; Layout Issues</h3>
+                  </div>
+                  <button id="refresh-css-issues-btn" class="btn btn-primary" type="button">Refresh Live</button>
+                </div>
+                <p id="css-issues-status" class="card-desc">
+                  <code>field-sizing: content</code>, <code>appearance: base</code>, <code>&lt;select multiple&gt;</code>, <code>input[type="color"]</code>, aur <code>&lt;button&gt;</code> alignment par W3C ke real open issues:
+                </p>
+                <div id="css-form-issues-list" class="issue-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: JS & REGEX FORM ISSUES -->
+          <div id="subpanel-js-forms" class="subtab-panel" role="tabpanel" aria-labelledby="subtab-js-forms" hidden>
+            <div class="lab-grid">
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">Safe JS RegExp Demo (No Server/DB)</span>
+                    <h3 class="card-title">Form RegExp Tester + TC39 #4006 (v/i Flags)</h3>
+                  </div>
+                </div>
+                <p class="card-desc">
+                  Forms me mobile number, username, ya Unicode naam validate karne ke liye RegExp aur <code>setCustomValidity()</code> use hota hai. Yahan apna regex pattern aur flags live test karein:
+                </p>
+
+                <form id="demo-js-form" class="demo-form-grid">
+                  <div class="form-field-row">
+                    <label class="form-label" for="js-regex-pattern">RegExp Pattern</label>
+                    <input
+                      id="js-regex-pattern"
+                      class="input-field"
+                      type="text"
+                      value="^[a-zA-Z0-9_]{3,16}$"
+                    />
+                  </div>
+
+                  <div class="btn-row">
+                    <label class="check-pill">
+                      <input id="js-flag-v" type="checkbox" />
+                      <code>v</code> flag (Unicode sets)
+                    </label>
+                    <label class="check-pill">
+                      <input id="js-flag-i" type="checkbox" />
+                      <code>i</code> flag (Ignore case)
+                    </label>
+                    <button id="load-tc39-4006-btn" class="btn btn-ghost" type="button">
+                      Load TC39 #4006 Preset
+                    </button>
+                  </div>
+
+                  <div class="form-field-row">
+                    <label class="form-label" for="js-regex-testvalue">Test Form Input Value</label>
+                    <input
+                      id="js-regex-testvalue"
+                      class="input-field css-validated-input"
+                      type="text"
+                      value="Jisnu_01"
+                    />
+                  </div>
+
+                  <p id="js-regex-status" class="result-banner" aria-live="polite">Checking RegExp...</p>
+
+                  <div class="btn-row">
+                    <button class="btn btn-warm" type="submit">Test Form Validation Submit</button>
+                  </div>
+                </form>
+
+                <p id="js-form-output" class="result-banner" aria-live="polite">
+                  Submit dabakar <code>checkValidity()</code> result dekhein.
+                </p>
+              </article>
+
+              <article class="lab-card">
+                <div class="card-head">
+                  <div>
+                    <span class="spec-label">tc39/ecma262 · RegExp &amp; String Issues</span>
+                    <h3 class="card-title">JS RegExp, Unicode &amp; String Validation Issues</h3>
+                  </div>
+                  <button id="refresh-js-issues-btn" class="btn btn-primary" type="button">Refresh Live</button>
+                </div>
+                <p id="js-issues-status" class="card-desc">
+                  Form validation ke RegExp flags (<code>v</code> / <code>i</code>), backtracking limits (hang prevention), character ranges aur Unicode scripts se jude real TC39 issues:
+                </p>
+                <div id="js-form-issues-list" class="issue-list"></div>
+              </article>
+            </div>
           </div>
         </section>
       </div>
