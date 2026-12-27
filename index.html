@@ -716,8 +716,9 @@ customElements.define('spec-badge', SpecBadge);</pre>
                   </fieldset>
 
                   <div class="btn-row">
-                    <button id="focus-html-name-btn" class="btn" type="button">Test Focus / Autofocus</button>
+                    <button id="focus-html-name-btn" class="btn" type="button">Test Focus</button>
                     <button id="toggle-fieldset-btn" class="btn" type="button">Disable &lt;fieldset&gt; Group</button>
+                    <button id="open-autofocus-demo-btn" class="btn btn-warm" type="button">Test #12343: Modal Autofocus</button>
                     <button class="btn btn-primary" type="submit">Safe Demo Submit</button>
                   </div>
                 </form>
@@ -953,6 +954,29 @@ customElements.define('spec-badge', SpecBadge);</pre>
       <div class="btn-row" style="justify-content: flex-end;">
         <button id="cancel-dialog-btn" class="btn" type="button">Cancel</button>
         <button class="btn btn-primary" type="submit" value="saved">Save via method="dialog"</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native WHATWG #12343 Autofocus Skip Demo Dialog -->
+  <dialog id="autofocus-demo-dialog" class="native-dialog" closedby="any" aria-labelledby="af-dialog-heading">
+    <h2 id="af-dialog-heading" class="card-title">Live #12343: Modal Autofocus Test</h2>
+    <p class="card-desc">
+      Yahan Field 1 par <code>disabled autofocus</code> hai aur Field 2 par <code>autofocus</code> hai. Dekhein browser bina kisi JS ke kisko focus karta hai:
+    </p>
+
+    <form method="dialog" class="dialog-form">
+      <div class="form-field-row">
+        <label class="form-label" for="af-field-1">Field 1 (<code>disabled autofocus</code>)</label>
+        <input id="af-field-1" class="input-field" type="text" disabled autofocus value="Locked Username" />
+      </div>
+      <div class="form-field-row">
+        <label class="form-label" for="af-field-2">Field 2 (<code>autofocus</code>)</label>
+        <input id="af-field-2" class="input-field" type="text" autofocus placeholder="Cursor automatically yahan aaya!" />
+      </div>
+      <p id="af-focus-log" class="result-banner" aria-live="polite">Checking activeElement...</p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button class="btn btn-primary" type="submit">Close Demo Modal</button>
       </div>
     </form>
   </dialog>

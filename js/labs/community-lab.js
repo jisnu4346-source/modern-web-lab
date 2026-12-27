@@ -229,6 +229,26 @@ function initHtmlFormDemo() {
       out.textContent = `Safe Demo Submit (No Server/DB): ${JSON.stringify(data)}`;
     });
   }
+
+  // Live #12343 Modal Autofocus-Skip Demo
+  const afBtn = document.getElementById('open-autofocus-demo-btn');
+  const afDialog = document.getElementById('autofocus-demo-dialog');
+  const afLog = document.getElementById('af-focus-log');
+
+  if (afBtn && afDialog) {
+    afBtn.addEventListener('click', () => {
+      afDialog.showModal();
+      requestAnimationFrame(() => {
+        if (afLog) {
+          const activeId = document.activeElement?.id || 'none';
+          afLog.textContent =
+            activeId === 'af-field-2'
+              ? `✓ Browser ne disabled Field 1 skip karke khud "#${activeId}" par focus diya! (Issue #12343)`
+              : `Active focus: #${activeId}`;
+        }
+      });
+    });
+  }
 }
 
 function initCssFormDemo() {
