@@ -777,6 +777,201 @@
     word-break: break-word;
   }
 
+  /* ---------- WHATWG Customizable <select> (appearance: base-select) ---------- */
+  .custom-select {
+    inline-size: 100%;
+    max-inline-size: 22rem;
+    min-block-size: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+
+    @supports (appearance: base-select) {
+      &,
+      &::picker(select) {
+        appearance: base-select;
+      }
+
+      &::picker(select) {
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        padding: 0.35rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      & option {
+        padding: 0.5rem 0.65rem;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      & option:checked {
+        background: var(--accent-soft);
+        font-weight: 600;
+      }
+    }
+  }
+
+  /* ---------- W3C CSS Anchor Positioning Demo ---------- */
+  .anchor-stage {
+    min-block-size: 8.5rem;
+    padding: var(--space-4);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .anchor-trigger {
+    anchor-name: --lab-anchor;
+  }
+
+  .anchor-floating-tip {
+    margin: 0;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    box-shadow: var(--shadow-md);
+    max-inline-size: min(85vw, 18rem);
+
+    @supports (position-anchor: --lab-anchor) {
+      position: fixed;
+      position-anchor: --lab-anchor;
+      position-area: block-end center;
+      margin-block-start: 0.5rem;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  /* ---------- W3C CSS if() & sibling-index() Staggered Demo ---------- */
+  .if-demo-box {
+    --density: airy;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    padding: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+
+    &[data-density="compact"] {
+      --density: compact;
+      padding: var(--space-2) var(--space-3);
+    }
+
+    @supports (padding: if(style(--density: compact): 0.5rem; else: 1.25rem)) {
+      padding: if(style(--density: compact): 0.65rem; else: 1.25rem);
+      border-color: if(style(--density: compact): var(--accent-warm); else: var(--accent));
+    }
+  }
+
+  .stagger-bars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+    align-items: end;
+    block-size: 4.5rem;
+  }
+
+  .stagger-bar {
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: var(--accent);
+    min-block-size: 1.25rem;
+    transition: block-size 260ms var(--ease-spring), opacity 260ms ease;
+
+    @supports (block-size: calc(sibling-index() * 1rem)) {
+      block-size: calc(18% * sibling-index());
+      opacity: calc(0.4 + 0.12 * sibling-index());
+    }
+  }
+
+  /* Fallback bar heights when sibling-index() isn't supported yet */
+  @supports not (block-size: calc(sibling-index() * 1rem)) {
+    .stagger-bar:nth-child(1) { block-size: 24%; opacity: 0.55; }
+    .stagger-bar:nth-child(2) { block-size: 42%; opacity: 0.66; }
+    .stagger-bar:nth-child(3) { block-size: 60%; opacity: 0.77; }
+    .stagger-bar:nth-child(4) { block-size: 78%; opacity: 0.88; }
+    .stagger-bar:nth-child(5) { block-size: 96%; opacity: 1; }
+  }
+
+  /* ---------- Community GitHub Issues Lab ---------- */
+  .issue-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .issue-item {
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    padding: var(--space-3) var(--space-4);
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .issue-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .issue-repo {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .issue-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .issue-link {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+
+  .clipped-repro-box {
+    block-size: 7.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    padding: var(--space-3);
+    position: relative;
+  }
+
+  .clipped-repro-inner {
+    margin-block-start: 9.5rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    font-size: var(--text-xs);
+  }
+
   /* ---------- Footer ---------- */
   .site-footer {
     border-block-start: 1px solid var(--border-hairline);

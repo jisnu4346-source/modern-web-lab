@@ -1,6 +1,6 @@
 /**
- * W3C Modern CSS Interactive Lab
- * Covers: @container interactive width control, OKLCH + color-mix() studio
+ * W3C Modern CSS Interactive Lab (Hinglish Edition)
+ * Covers: @container queries, CSS Anchor Positioning, CSS if() + sibling-index(), OKLCH + color-mix()
  */
 
 export function initCssLab() {
@@ -19,7 +19,7 @@ export function initCssLab() {
       if (cqModeLabel) {
         if (px < 420) cqModeLabel.textContent = '1-col stacked (< 420px)';
         else if (px < 560) cqModeLabel.textContent = '2-col split (420px–559px)';
-        else cqModeLabel.textContent = '3-col editorial (≥ 560px)';
+        else cqModeLabel.textContent = '3-col wide (≥ 560px)';
       }
     };
 
@@ -27,7 +27,35 @@ export function initCssLab() {
     syncContainer();
   }
 
-  // 2. OKLCH + color-mix() real-time generator
+  // 2. CSS if() + sibling-index() interactive density toggle
+  const densityBtn = document.getElementById('toggle-if-density-btn');
+  const ifDemoBox = document.getElementById('if-demo-box');
+  const ifSupportNote = document.getElementById('if-support-note');
+
+  if (ifSupportNote && typeof CSS !== 'undefined') {
+    const hasIf = CSS.supports('padding: if(style(--density: compact): 0.5rem; else: 1rem)');
+    const hasSibling = CSS.supports('block-size: calc(sibling-index() * 1rem)');
+    ifSupportNote.textContent = `if(): ${hasIf ? '✓ Native' : '○ Fallback'} | sibling-index(): ${hasSibling ? '✓ Native' : '○ Fallback'}`;
+  }
+
+  if (densityBtn && ifDemoBox) {
+    densityBtn.addEventListener('click', () => {
+      const next = ifDemoBox.dataset.density === 'compact' ? 'airy' : 'compact';
+      ifDemoBox.dataset.density = next;
+      densityBtn.textContent = `Density: ${next === 'compact' ? 'Compact' : 'Airy'} (Toggle)`;
+    });
+  }
+
+  // 3. CSS Anchor Positioning status check
+  const anchorStatus = document.getElementById('anchor-support-note');
+  if (anchorStatus && typeof CSS !== 'undefined') {
+    const hasAnchor = CSS.supports('anchor-name: --lab-anchor');
+    anchorStatus.textContent = hasAnchor
+      ? '✓ Aapke browser me native CSS Anchor Positioning active hai!'
+      : '○ Is browser me Anchor Positioning abhi missing/partial hai (normal layout fallback dikh raha hai).';
+  }
+
+  // 4. OKLCH + color-mix() real-time generator
   const hueSlider = document.getElementById('oklch-hue-slider');
   const mixSlider = document.getElementById('oklch-mix-slider');
   const hueOut = document.getElementById('oklch-hue-value');

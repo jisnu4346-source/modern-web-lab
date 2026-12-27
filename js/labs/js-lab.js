@@ -1,6 +1,7 @@
 /**
- * Modern ECMAScript & Web Components Lab
- * Covers: Custom Elements + Shadow DOM (<spec-badge>), Object.groupBy, Set operations, Intl, structuredClone
+ * TC39 ECMAScript (ES2025 / ES2026 / Temporal) & Web Components Lab
+ * Covers: Temporal API, RegExp.escape(), Error.isError(), Promise.try(), Iterator Helpers,
+ * Set Operations, Object.groupBy(), Custom Elements + Shadow DOM (<spec-badge>)
  */
 
 class SpecBadge extends HTMLElement {
@@ -61,20 +62,101 @@ if (!customElements.get('spec-badge')) {
 
 const CORE_SPECS = [
   { name: 'Popover API', group: 'WHATWG' },
+  { name: 'commandfor', group: 'WHATWG' },
   { name: '<dialog>', group: 'WHATWG' },
-  { name: '<search>', group: 'WHATWG' },
   { name: '@container', group: 'W3C CSS' },
-  { name: ':has()', group: 'W3C CSS' },
-  { name: 'color-mix()', group: 'W3C CSS' },
-  { name: 'Object.groupBy', group: 'TC39 JS' },
-  { name: 'Set.intersection', group: 'TC39 JS' }
+  { name: 'Anchor Pos', group: 'W3C CSS' },
+  { name: 'CSS if()', group: 'W3C CSS' },
+  { name: 'Temporal', group: 'TC39 JS' },
+  { name: 'RegExp.escape', group: 'TC39 JS' }
 ];
 
 export function initJsLab() {
-  // 1. ES2024/2025 Set Methods + Object.groupBy interactive playground
+  // 1. TC39 Temporal API Live Checker (with safe Intl fallback)
+  const temporalOut = document.getElementById('temporal-output');
+  const temporalBtn = document.getElementById('refresh-temporal-btn');
+
+  const renderTemporal = () => {
+    if (!temporalOut) return;
+    if (typeof Temporal !== 'undefined') {
+      try {
+        const istNow = Temporal.Now.zonedDateTimeISO('Asia/Kolkata');
+        const nextWeek = istNow.add({ days: 7 });
+        temporalOut.textContent =
+          `✓ Native Temporal active! IST Abhi: ${istNow.toPlainDateTime().toString()} | +7 days: ${nextWeek.toPlainDate().toString()}`;
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+
+    const fmt = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'medium',
+      timeStyle: 'medium'
+    });
+    temporalOut.textContent =
+      `○ Is browser me native Temporal abhi enable nahi hai — Intl fallback: ${fmt.format(new Date())} (IST)`;
+  };
+
+  temporalBtn?.addEventListener('click', renderTemporal);
+  renderTemporal();
+
+  // 2. ES2025 / ES2026 Playground: RegExp.escape(), Iterator Helpers, Error.isError(), Promise.try()
+  const regexInput = document.getElementById('regexp-escape-input');
+  const regexOut = document.getElementById('regexp-escape-out');
+  const iterOut = document.getElementById('iterator-helpers-out');
+  const errorCheckOut = document.getElementById('error-iserror-out');
+  const runEsBtn = document.getElementById('run-es2026-btn');
+
+  const runModernEsDemo = () => {
+    const raw = regexInput?.value ?? 'Price: $199+ [Offer]';
+
+    // RegExp.escape (ES2025/2026)
+    if (regexOut) {
+      if (typeof RegExp.escape === 'function') {
+        regexOut.textContent = `✓ RegExp.escape(): ${RegExp.escape(raw)}`;
+      } else {
+        const poly = raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        regexOut.textContent = `○ Fallback escape: ${poly}`;
+      }
+    }
+
+    // Lazy Iterator Helpers (ES2025)
+    if (iterOut) {
+      const nums = [10, 25, 42, 60, 75, 90];
+      if (typeof Iterator !== 'undefined' && typeof Iterator.from === 'function') {
+        const result = Iterator.from(nums)
+          .filter((n) => n >= 30)
+          .map((n) => `${n}%`)
+          .take(3)
+          .toArray();
+        iterOut.textContent = `✓ Iterator.from().filter().map().take(3): [${result.join(', ')}]`;
+      } else {
+        const result = nums.filter((n) => n >= 30).slice(0, 3).map((n) => `${n}%`);
+        iterOut.textContent = `○ Array fallback: [${result.join(', ')}]`;
+      }
+    }
+
+    // Error.isError() (ES2026) + Promise.try() (ES2025)
+    if (errorCheckOut) {
+      const hasIsError = typeof Error.isError === 'function';
+      const hasPromiseTry = typeof Promise.try === 'function';
+      const sampleErr = new TypeError('Demo error');
+      const check = hasIsError ? Error.isError(sampleErr) : sampleErr instanceof Error;
+      errorCheckOut.textContent =
+        `Error.isError(): ${hasIsError ? '✓ Native' : '○ Fallback'} (${check}) | Promise.try(): ${hasPromiseTry ? '✓ Native' : '○ Fallback'}`;
+    }
+  };
+
+  regexInput?.addEventListener('input', runModernEsDemo);
+  runEsBtn?.addEventListener('click', runModernEsDemo);
+  runModernEsDemo();
+
+  // 3. ES2024/2025 Set Methods + Object.groupBy interactive playground
   const toggleButtons = Array.from(document.querySelectorAll('.tag-toggle'));
-  const targetSet = new Set(['Popover API', '<dialog>', '@container', 'Object.groupBy']);
-  const userSet = new Set(['Popover API', ':has()', 'Object.groupBy']);
+  const targetSet = new Set(['Popover API', 'commandfor', 'Anchor Pos', 'Temporal']);
+  const userSet = new Set(['Popover API', '@container', 'Temporal']);
 
   const outIntersection = document.getElementById('set-intersection-out');
   const outDiff = document.getElementById('set-difference-out');
@@ -106,10 +188,10 @@ export function initJsLab() {
     const missing = safeDifference(targetSet, userSet);
 
     if (outIntersection) {
-      outIntersection.textContent = common.size ? [...common].join(', ') : 'None';
+      outIntersection.textContent = common.size ? [...common].join(', ') : 'Koi match nahi';
     }
     if (outDiff) {
-      outDiff.textContent = missing.size ? [...missing].join(', ') : 'All matched!';
+      outDiff.textContent = missing.size ? [...missing].join(', ') : 'Sab matched!';
     }
     if (outGroupBy) {
       const selectedSpecs = CORE_SPECS.filter((s) => userSet.has(s.name));
@@ -117,7 +199,7 @@ export function initJsLab() {
       const summary = Object.entries(grouped)
         .map(([org, list]) => `${org}: ${list.length}`)
         .join(' | ');
-      outGroupBy.textContent = summary || 'Select items above';
+      outGroupBy.textContent = summary || 'Upar se specs select karein';
     }
   };
 
@@ -135,7 +217,7 @@ export function initJsLab() {
   }
   renderSetLab();
 
-  // 2. Web Component attribute mutation + structuredClone + Intl test
+  // 4. Web Component attribute mutation + structuredClone + Intl test
   const badge = document.getElementById('live-spec-badge');
   const cycleBtn = document.getElementById('cycle-badge-btn');
   const intlOut = document.getElementById('intl-output');
@@ -143,7 +225,7 @@ export function initJsLab() {
   const states = [
     { standard: 'WHATWG', status: 'HTML Living Standard' },
     { standard: 'W3C', status: 'CSS Level 4 / 5' },
-    { standard: 'ECMA-262', status: 'ES2025 Modern JS' }
+    { standard: 'TC39', status: 'ES2025 / ES2026' }
   ];
   let idx = 0;
 
@@ -159,7 +241,7 @@ export function initJsLab() {
   if (intlOut) {
     const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
     const listFmt = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
-    const stackText = listFmt.format(['WHATWG HTML', 'W3C CSS', 'ES Modules']);
+    const stackText = listFmt.format(['WHATWG HTML', 'W3C CSS', 'TC39 JS']);
     intlOut.textContent = `Built with ${stackText} • Verified ${rtf.format(0, 'day')}`;
   }
 }

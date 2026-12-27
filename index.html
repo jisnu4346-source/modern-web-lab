@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactive Modern Web Lab showcasing latest WHATWG HTML Living Standard, W3C CSS, and Modern ECMAScript features with live browser capability checkup." />
-  <title>Modern Web Lab — WHATWG, W3C &amp; Modern JS Playground</title>
+  <meta name="description" content="Modern Web Lab (Hinglish) — WHATWG HTML, W3C CSS, aur TC39 JavaScript ke latest 2025-2026 standards ke live interactive demos aur GitHub community issues tester." />
+  <title>Modern Web Lab — WHATWG, W3C &amp; TC39 Latest Standards</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6e6e'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23f7f5f0'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
     <div class="shell header-bar">
       <a class="brand" href="#top">
         <span class="brand-mark">Modern Web Lab</span>
-        <span class="brand-tag">WHATWG · W3C · ES2025</span>
+        <span class="brand-tag">WHATWG · W3C · TC39</span>
       </a>
       <div class="header-actions">
         <button id="theme-toggle-btn" class="btn btn-ghost" type="button">Theme: Auto</button>
@@ -34,16 +34,16 @@
     <section class="hero" id="top">
       <div class="shell hero-layout">
         <div>
-          <p class="hero-eyebrow">Zero-Build Standard Architecture</p>
-          <h1 class="hero-title">Latest HTML, CSS &amp; JavaScript — tested live on your browser.</h1>
+          <p class="hero-eyebrow">2025–2026 Zero-Build Standards Lab</p>
+          <h1 class="hero-title">Aaj ka HTML, CSS &amp; JS — pehle jaisa bilkul nahi raha.</h1>
           <p class="hero-lead">
-            Built with clean semantic HTML5/WHATWG Living Standard, W3C CSS Level 4/5, and native ES Modules — no bundler required. Open it on mobile or desktop to verify live standards support.
+            Yahan aapko <strong>WHATWG</strong> (HTML Living Standard), <strong>W3C</strong> (Modern CSS), aur <strong>TC39</strong> (ES2025/ES2026 + Temporal) ke sabse latest features milenge — Hinglish explanation, live mobile demos, aur real GitHub issues ke saath.
           </p>
         </div>
 
         <aside class="checkup-summary" aria-label="Live browser compatibility checkup">
           <div class="checkup-header">
-            <span class="checkup-title">Your Browser Standards Checkup</span>
+            <span class="checkup-title">Aapke Phone / Browser Ka Live Checkup</span>
             <span id="checkup-score" class="checkup-score">Checking…</span>
           </div>
           <div id="checkup-pills" class="checkup-pills" aria-live="polite"></div>
@@ -85,7 +85,18 @@
             aria-controls="panel-js"
             data-tab-target="panel-js"
           >
-            Modern JS &amp; Components
+            TC39 Modern JS
+          </button>
+          <button
+            id="tab-community"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-community"
+            data-tab-target="panel-community"
+          >
+            GitHub Issues &amp; Community
           </button>
         </div>
       </nav>
@@ -95,88 +106,137 @@
         <section id="panel-whatwg" class="lab-panel" role="tabpanel" aria-labelledby="tab-whatwg">
           <div class="panel-intro">
             <div>
-              <h2 class="panel-heading">WHATWG HTML Living Standard</h2>
-              <p class="panel-sub">Native browser primitives like Popover API, accessible Dialog modals, background locking with <code>inert</code>, exclusive accordions, and the <code>&lt;search&gt;</code> landmark.</p>
+              <h2 class="panel-heading">WHATWG HTML Living Standard (Latest Features)</h2>
+              <p class="panel-sub">Ab sirf HTML attributes se modals, popovers, tooltips, custom dropdowns aur accordions ban jate hain — bina faltu JavaScript aur z-index jhanjhat ke.</p>
             </div>
           </div>
 
           <div class="lab-grid">
-            <!-- Card 1: Popover API -->
+            <!-- Card 1: Invoker Commands (commandfor / command) + Popover API -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">WHATWG · Popover API</span>
-                  <h3 class="card-title">Zero-JS Light-Dismiss Popover &amp; Toast</h3>
+                  <span class="spec-label">WHATWG · commandfor &amp; Popover API</span>
+                  <h3 class="card-title">Bina JS Ke Dialog &amp; Popover Chalao (Invoker Commands)</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Uses native <code>popover="auto"</code> and <code>popovertarget</code> attributes in HTML with CSS <code>@starting-style</code> entry transitions. Click outside or press Esc to auto-dismiss.
+                Pehle modal ya menu kholne ke liye <code>addEventListener('click')</code> likhna padta tha. Ab naye <code>commandfor</code> aur <code>command="show-modal"</code> attributes se button seedha <code>&lt;dialog&gt;</code> control karta hai! Saath hi <code>popover="auto"</code> aur <code>popover="hint"</code> bina z-index conflict ke top-layer me open hote hain.
               </p>
               <div class="btn-row">
+                <button
+                  id="invoker-dialog-btn"
+                  class="btn btn-warm"
+                  type="button"
+                  commandfor="spec-dialog"
+                  command="show-modal"
+                >
+                  Open via commandfor
+                </button>
                 <button
                   id="open-auto-popover-btn"
                   class="btn btn-primary"
                   type="button"
                   popovertarget="auto-menu-popover"
                 >
-                  Toggle Auto Popover
+                  Auto Popover
                 </button>
-                <button id="show-toast-btn" class="btn" type="button">
-                  Trigger Manual Toast
+                <button
+                  id="open-hint-popover-btn"
+                  class="btn"
+                  type="button"
+                  popovertarget="hint-info-popover"
+                >
+                  popover="hint"
+                </button>
+                <button id="show-toast-btn" class="btn btn-ghost" type="button">
+                  Manual Toast
                 </button>
               </div>
+              <p id="invoker-status" class="result-banner" aria-live="polite">Checking commandfor support...</p>
               <div class="code-box">
                 <div class="code-header">
-                  <span>HTML Markup</span>
+                  <span>Latest HTML Markup</span>
                   <button class="copy-btn" type="button" data-copy-target="code-popover">Copy</button>
                 </div>
-                <pre id="code-popover">&lt;button popovertarget="menu"&gt;Open&lt;/button&gt;
-&lt;div id="menu" popover="auto"&gt;
-  Light-dismiss native top-layer UI
-&lt;/div&gt;</pre>
+                <pre id="code-popover">&lt;button commandfor="my-modal" command="show-modal"&gt;Open&lt;/button&gt;
+&lt;button popovertarget="tip"&gt;Hint&lt;/button&gt;
+&lt;div id="tip" popover="hint"&gt;Baaki popovers band nahi honge!&lt;/div&gt;</pre>
               </div>
             </article>
 
-            <!-- Card 2: Native <dialog> + inert -->
+            <!-- Card 2: Native <dialog closedby="any"> + inert -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">WHATWG · &lt;dialog&gt; &amp; inert</span>
-                  <h3 class="card-title">Top-Layer Modal + Background Inert Lock</h3>
+                  <span class="spec-label">WHATWG · &lt;dialog closedby="any"&gt; &amp; inert</span>
+                  <h3 class="card-title">Light-Dismiss Modal + Background Inert Lock</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Opens a native modal using <code>showModal()</code>, sets <code>appShell.inert = true</code> on the page behind it, and reads <code>modal.returnValue</code> on submit.
+                Naye <code>closedby="any"</code> attribute ki wajah se ab <code>&lt;dialog&gt;</code> bhi bahar (backdrop par) tap karne ya <kbd>Esc</kbd> dabane par automatically band ho jata hai! Aur <code>inert</code> attribute modal khulne par piche ke page par click/tab-focus lock kar deta hai.
               </p>
               <div class="btn-row">
-                <button id="open-dialog-btn" class="btn btn-warm" type="button">
-                  Launch Native &lt;dialog&gt;
+                <button id="open-dialog-btn" class="btn btn-primary" type="button">
+                  Launch &lt;dialog closedby="any"&gt;
                 </button>
               </div>
               <p id="dialog-result" class="result-banner" aria-live="polite">
-                No dialog submitted yet — click the button above to test.
+                Abhi koi dialog submit nahi hua — upar button dabake test karein.
               </p>
               <div class="code-box">
                 <div class="code-header">
-                  <span>JS + HTML</span>
+                  <span>HTML + JS</span>
                   <button class="copy-btn" type="button" data-copy-target="code-dialog">Copy</button>
                 </div>
-                <pre id="code-dialog">main.inert = true;
-dialog.showModal();
-// On close: main.inert = false;</pre>
+                <pre id="code-dialog">&lt;dialog id="spec-dialog" closedby="any"&gt;...&lt;/dialog&gt;
+&lt;script&gt;
+  appMain.inert = true; // background lock
+  dialog.showModal();
+&lt;/script&gt;</pre>
               </div>
             </article>
 
-            <!-- Card 3: <search> + Exclusive <details name="..."> -->
-            <article class="lab-card is-wide">
+            <!-- Card 3: Customizable <select> (appearance: base-select) -->
+            <article class="lab-card">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">WHATWG · &lt;search&gt; &amp; &lt;details name&gt;</span>
-                  <h3 class="card-title">Semantic Search Landmark + Exclusive Native Accordion</h3>
+                  <span class="spec-label">WHATWG + W3C · Customizable &lt;select&gt;</span>
+                  <h3 class="card-title">Native &lt;select&gt; Dropdown Ko CSS Se Style Karein</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Every <code>&lt;details name="whatwg-faq"&gt;</code> shares the same group name, so opening one automatically closes the others with zero accordion JavaScript. Filter them via the native <code>&lt;search&gt;</code> element.
+                Saalon tak HTML ke <code>&lt;select&gt;</code> dropdown ko style karna impossible tha — developers ko <code>&lt;div&gt;</code> aur JS se fake dropdowns banane padte the. Ab <code>appearance: base-select</code> aur <code>::picker(select)</code> se real accessible <code>&lt;select&gt;</code> ko poora customize kiya ja sakta hai!
+              </p>
+              <label for="custom-spec-select" class="spec-label">Apna Target Standard Chunein:</label>
+              <select id="custom-spec-select" class="custom-select">
+                <option value="WHATWG HTML">WHATWG HTML — Invoker &amp; Popover</option>
+                <option value="W3C CSS">W3C CSS — Anchor Pos &amp; if()</option>
+                <option value="TC39 JS">TC39 JS — Temporal &amp; ES2026</option>
+              </select>
+              <p id="custom-select-out" class="result-banner"></p>
+              <div class="code-box">
+                <div class="code-header">
+                  <span>CSS Base-Select</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-select">Copy</button>
+                </div>
+                <pre id="code-select">select, select::picker(select) {
+  appearance: base-select;
+}
+select option:checked { background: var(--accent-soft); }</pre>
+              </div>
+            </article>
+
+            <!-- Card 4: <search> + Exclusive <details name="..."> -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">WHATWG · &lt;search&gt; &amp; &lt;details name&gt;</span>
+                  <h3 class="card-title">Semantic Search Tag + Exclusive Native Accordion</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                <code>&lt;search&gt;</code> ek naya dedicated HTML landmark tag hai (pehle <code>div role="search"</code> likhte the). Aur jab kai <code>&lt;details name="whatwg-faq"&gt;</code> me same <code>name</code> ho, toh ek kholne par doosra apne aap band ho jata hai!
               </p>
 
               <search class="btn-row" style="justify-content: space-between;">
@@ -185,35 +245,35 @@ dialog.showModal();
                   id="whatwg-search"
                   class="input-field"
                   type="search"
-                  placeholder="Filter specs (e.g. popover, dialog, inert, search)..."
-                  style="max-inline-size: 28rem;"
+                  placeholder="Search karein (e.g. commandfor, closedby, select)..."
+                  style="max-inline-size: 20rem;"
                 />
                 <output id="search-match-count" for="whatwg-search" class="spec-label">4/4 specs</output>
               </search>
 
               <div id="whatwg-accordion" class="accordion-stack">
                 <details class="spec-details" name="whatwg-faq" open>
-                  <summary>1. Exclusive &lt;details name="..."&gt; Accordion</summary>
+                  <summary>1. commandfor &amp; command (Invoker Commands)</summary>
                   <div class="details-body">
-                    Added to the WHATWG HTML Living Standard so multiple <code>&lt;details&gt;</code> elements with the same <code>name</code> attribute act as a single-open accordion natively.
+                    Buttons bina click-listener ke dialogs aur custom components par actions trigger kar sakte hain.
                   </div>
                 </details>
                 <details class="spec-details" name="whatwg-faq">
-                  <summary>2. &lt;search&gt; Landmark Element</summary>
+                  <summary>2. &lt;dialog closedby="any"&gt; Light Dismiss</summary>
                   <div class="details-body">
-                    Replaces <code>&lt;div role="search"&gt;</code> with a first-class semantic HTML container specifically for search and filtering controls.
+                    <code>none</code>, <code>closerequest</code>, ya <code>any</code> set karke batayein ki modal bahar click karne par band hoga ya nahi.
                   </div>
                 </details>
                 <details class="spec-details" name="whatwg-faq">
-                  <summary>3. Popover Attribute (popover="auto" | "manual")</summary>
+                  <summary>3. popover="hint" (Ephemeral Tooltips)</summary>
                   <div class="details-body">
-                    Promotes tooltips, menus, and toasts into the browser top layer automatically, avoiding z-index wars and enabling Escape / outside-click dismissal.
+                    Normal <code>popover="auto"</code> khulne par purane popovers band hote hain, par <code>hint</code> tooltips ko bina baaki menus band kiye dikhata hai.
                   </div>
                 </details>
                 <details class="spec-details" name="whatwg-faq">
-                  <summary>4. Global inert Attribute</summary>
+                  <summary>4. &lt;select&gt; + appearance: base-select</summary>
                   <div class="details-body">
-                    Makes an entire subtree non-interactive and hidden from assistive technology and tab focus while modals or drawers are active.
+                    Native dropdown options ke andar rich layout, icons aur custom picker styling possible hai.
                   </div>
                 </details>
               </div>
@@ -225,23 +285,97 @@ dialog.showModal();
         <section id="panel-w3c" class="lab-panel" role="tabpanel" aria-labelledby="tab-w3c" hidden>
           <div class="panel-intro">
             <div>
-              <h2 class="panel-heading">W3C Modern CSS Architecture</h2>
-              <p class="panel-sub">Component-driven responsiveness using <code>@container</code>, parent selection with <code>:has()</code>, cascade <code>@layer</code>, and perceptual color mixing via <code>oklch()</code> + <code>color-mix()</code>.</p>
+              <h2 class="panel-heading">W3C Modern CSS Architecture (2025–2026)</h2>
+              <p class="panel-sub">Aaj ka CSS logic aur layout khud sambhalta hai — <code>if()</code> conditionals, Anchor Positioning, <code>sibling-index()</code>, <code>@container</code>, <code>:has()</code> aur <code>oklch()</code> ke saath.</p>
             </div>
           </div>
 
           <div class="lab-grid">
-            <!-- Card 1: @container Queries -->
+            <!-- Card 1: CSS Anchor Positioning -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">W3C · CSS Anchor Positioning</span>
+                  <h3 class="card-title">Bina JS Positioning Libraries Ke Floating Tooltips</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Pehle dropdown ya tooltip ko button ke niche chipkane aur screen edge par flip karne ke liye Popper.js / Floating UI chahiye hota tha. Ab <code>anchor-name</code>, <code>position-anchor</code> aur <code>position-try-fallbacks</code> se CSS khud calculate karta hai!
+              </p>
+              <div class="anchor-stage">
+                <button
+                  id="anchor-demo-btn"
+                  class="btn btn-primary anchor-trigger"
+                  type="button"
+                  popovertarget="anchored-tip-popover"
+                >
+                  Tap to Anchor Tooltip
+                </button>
+              </div>
+              <p id="anchor-support-note" class="result-banner"></p>
+              <div class="code-box">
+                <div class="code-header">
+                  <span>Anchor Positioning CSS</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-anchor">Copy</button>
+                </div>
+                <pre id="code-anchor">.btn { anchor-name: --lab-anchor; }
+.tip {
+  position-anchor: --lab-anchor;
+  position-area: block-end center;
+  position-try-fallbacks: flip-block;
+}</pre>
+              </div>
+            </article>
+
+            <!-- Card 2: CSS if() + sibling-index() -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">W3C · CSS if() &amp; sibling-index()</span>
+                  <h3 class="card-title">CSS Ke Andar Conditional Logic &amp; Tree Counting</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Naya CSS <code>if(style(--density: compact): ...)</code> function Sass/JS ke bina property ke andar hi if-else chalata hai! Aur <code>sibling-index()</code> har child element ka index khud ginta hai (staggered bars/animations bina <code>nth-child</code> hacks ke).
+              </p>
+
+              <div id="if-demo-box" class="if-demo-box" data-density="airy">
+                <div class="btn-row" style="justify-content: space-between;">
+                  <button id="toggle-if-density-btn" class="btn btn-warm" type="button">
+                    Density: Airy (Toggle)
+                  </button>
+                  <span id="if-support-note" class="spec-label">Checking…</span>
+                </div>
+                <div class="stagger-bars" aria-label="sibling-index staggered bars">
+                  <div class="stagger-bar"></div>
+                  <div class="stagger-bar"></div>
+                  <div class="stagger-bar"></div>
+                  <div class="stagger-bar"></div>
+                  <div class="stagger-bar"></div>
+                </div>
+              </div>
+
+              <div class="code-box">
+                <div class="code-header">
+                  <span>CSS if() + sibling-index()</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-if">Copy</button>
+                </div>
+                <pre id="code-if">padding: if(style(--density: compact): 0.65rem; else: 1.25rem);
+block-size: calc(18% * sibling-index());</pre>
+              </div>
+            </article>
+
+            <!-- Card 3: @container Queries -->
             <article class="lab-card is-wide">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">W3C · CSS Containment Level 3 (@container)</span>
-                  <h3 class="card-title">Interactive Component Container Query Resizer</h3>
+                  <span class="spec-label">W3C · Container Queries (@container)</span>
+                  <h3 class="card-title">Screen Width Nahi, Component Ki Apni Width Se Layout Badlo</h3>
                 </div>
-                <span id="cq-mode-label" class="spec-label">3-col editorial</span>
+                <span id="cq-mode-label" class="spec-label">3-col wide</span>
               </div>
               <p class="card-desc">
-                Drag the slider to change the box width. The card adapts purely using <code>@container preview-box (min-width: ...)</code> — no viewport media queries involved.
+                Slider drag karke container ki width ghatayein-badhayein. Card <code>@container preview-box (min-width: ...)</code> ke hisaab se 1-col, 2-col ya 3-col me khud shift hota hai — zero media queries!
               </p>
 
               <div class="btn-row">
@@ -255,29 +389,29 @@ dialog.showModal();
                     <div class="cq-swatch">@container preview-box</div>
                     <div>
                       <strong>Fluid Component Card</strong>
-                      <p class="card-desc">Stacks at &lt;420px, splits 2-column at 420px, expands to 3-column layout at 560px+.</p>
+                      <p class="card-desc">&lt;420px par 1-column stack, 420px par 2-column, aur 560px+ par 3-column layout ban jata hai.</p>
                     </div>
-                    <button class="btn btn-primary" type="button">Inspect</button>
+                    <button class="btn btn-primary" type="button">Test</button>
                   </div>
                 </div>
               </div>
             </article>
 
-            <!-- Card 2: :has() Parent Selector -->
+            <!-- Card 4: :has() Parent Selector -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
                   <span class="spec-label">W3C · Selectors Level 4 (:has())</span>
-                  <h3 class="card-title">Pure CSS Parent-Aware Styling</h3>
+                  <h3 class="card-title">Pure CSS Parent Selector Studio (Zero JS)</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Zero JavaScript event listeners here — toggling the checkboxes causes the outer container to restyle itself via <code>.has-studio:has(input:checked)</code>.
+                Pehle CSS sirf child ko target kar sakta tha, parent ko nahi. Ab <code>:has(input:checked)</code> se andar ke checkbox check hote hi poora outer parent card apna style badal leta hai!
               </p>
 
               <div class="has-studio">
-                <strong>Parent Container Preview</strong>
-                <p class="card-desc">Watch border, background, elevation shadow, and font change cleanly via CSS only.</p>
+                <strong>Parent Box Live Preview</strong>
+                <p class="card-desc">Niche checkboxes toggle karke dekho — bina JS ke parent box badlega.</p>
                 <div class="check-pill-row">
                   <label class="check-pill">
                     <input type="checkbox" name="mode-urgent" />
@@ -299,23 +433,23 @@ dialog.showModal();
                   <span>CSS Rule</span>
                   <button class="copy-btn" type="button" data-copy-target="code-has">Copy</button>
                 </div>
-                <pre id="code-has">.card:has(input[name="mode-urgent"]:checked) {
+                <pre id="code-has">.has-studio:has(input[name="mode-urgent"]:checked) {
   border-color: var(--accent-warm);
   background: var(--accent-warm-soft);
 }</pre>
               </div>
             </article>
 
-            <!-- Card 3: OKLCH + color-mix() -->
+            <!-- Card 5: OKLCH + color-mix() -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
                   <span class="spec-label">W3C · CSS Color Level 4 &amp; 5</span>
-                  <h3 class="card-title">Perceptual OKLCH + color-mix() Studio</h3>
+                  <h3 class="card-title">OKLCH + color-mix() Live Color Engine</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Adjust hue and mix percentage to compute accessible tints and shades directly in CSS without Sass or build tools.
+                <code>oklch()</code> human eye ke hisaab se uniform brightness deta hai, aur <code>color-mix()</code> bina Sass ke CSS me hi shades aur tints banata hai.
               </p>
 
               <div>
@@ -342,46 +476,105 @@ dialog.showModal();
           </div>
         </section>
 
-        <!-- ==================== PANEL 3: MODERN JS & WEB COMPONENTS ==================== -->
+        <!-- ==================== PANEL 3: TC39 MODERN JS ==================== -->
         <section id="panel-js" class="lab-panel" role="tabpanel" aria-labelledby="tab-js" hidden>
           <div class="panel-intro">
             <div>
-              <h2 class="panel-heading">Modern ECMAScript &amp; Web APIs</h2>
-              <p class="panel-sub">Encapsulated Web Components with Shadow DOM, ES2024/2025 <code>Object.groupBy()</code> &amp; <code>Set</code> operations, <code>structuredClone()</code>, and <code>Intl</code> formatting.</p>
+              <h2 class="panel-heading">TC39 Modern JavaScript (ES2025, ES2026 &amp; Temporal)</h2>
+              <p class="panel-sub">JavaScript standardizing group <strong>TC39</strong> ne <code>Date</code> ki jagah <code>Temporal</code>, lazy <code>Iterator</code> helpers, <code>RegExp.escape()</code>, <code>Error.isError()</code> aur <code>Set</code> operations ship kiye hain.</p>
             </div>
           </div>
 
           <div class="lab-grid">
-            <!-- Card 1: Set Methods & Object.groupBy -->
+            <!-- Card 1: TC39 Temporal API -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">ECMA-262 · ES2024 &amp; ES2025</span>
-                  <h3 class="card-title">Live Set Operations &amp; Object.groupBy()</h3>
+                  <span class="spec-label">TC39 Stage 4 · Temporal API</span>
+                  <h3 class="card-title">Purane Broken Date() Ki Jagah Modern Temporal</h3>
                 </div>
               </div>
               <p class="card-desc">
-                Toggle specs in your active stack to compute <code>Set.prototype.intersection()</code>, <code>difference()</code> against a core preset, and grouped counts via <code>Object.groupBy()</code>.
+                Purana <code>new Date()</code> mutable tha aur timezones me bugs deta tha (log Day.js/Moment use karte the). Ab TC39 ka native <code>Temporal</code> immutable, nanosecond-accurate aur timezone-safe hai!
+              </p>
+              <div class="btn-row">
+                <button id="refresh-temporal-btn" class="btn btn-primary" type="button">
+                  Check Temporal on My Phone
+                </button>
+              </div>
+              <p id="temporal-output" class="result-banner" aria-live="polite"></p>
+              <div class="code-box">
+                <div class="code-header">
+                  <span>TC39 Temporal Code</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-temporal">Copy</button>
+                </div>
+                <pre id="code-temporal">const ist = Temporal.Now.zonedDateTimeISO('Asia/Kolkata');
+const nextWeek = ist.add({ days: 7 });</pre>
+              </div>
+            </article>
+
+            <!-- Card 2: ES2025/2026 Playground -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">TC39 · ES2025 &amp; ES2026 APIs</span>
+                  <h3 class="card-title">RegExp.escape(), Iterator Helpers &amp; Error.isError()</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                <strong>ES2025/ES2026</strong> ke naye native tools: safe regex strings ke liye <code>RegExp.escape()</code>, bina memory waste kiye lazy <code>Iterator.from().filter().map().take()</code>, cross-iframe safe <code>Error.isError()</code> aur <code>Promise.try()</code>!
+              </p>
+              <label for="regexp-escape-input" class="spec-label">Koi bhi special text type karein:</label>
+              <div class="btn-row">
+                <input id="regexp-escape-input" class="input-field" type="text" value="Price: $199+ [Offer]" style="max-inline-size: 16rem;" />
+                <button id="run-es2026-btn" class="btn btn-warm" type="button">Run ES2026 Test</button>
+              </div>
+              <div class="output-grid">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">RegExp.escape()</div>
+                  <div id="regexp-escape-out" class="mini-stat-val">—</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Lazy Iterator Helpers</div>
+                  <div id="iterator-helpers-out" class="mini-stat-val">—</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Error.isError &amp; Promise.try</div>
+                  <div id="error-iserror-out" class="mini-stat-val">—</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Set Methods & Object.groupBy -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">TC39 · ES2024 &amp; ES2025 Collections</span>
+                  <h3 class="card-title">Set Math Methods &amp; Object.groupBy()</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Lodash ke bina ab native <code>Set.prototype.intersection()</code>, <code>difference()</code> aur <code>Object.groupBy()</code> se arrays aur sets group/compare ho jate hain.
               </p>
 
               <div class="chip-toggle-group" role="group" aria-label="Toggle active web standards">
                 <button class="tag-toggle" type="button" data-spec-item="Popover API">Popover API</button>
+                <button class="tag-toggle" type="button" data-spec-item="commandfor">commandfor</button>
                 <button class="tag-toggle" type="button" data-spec-item="<dialog>">&lt;dialog&gt;</button>
-                <button class="tag-toggle" type="button" data-spec-item="<search>">&lt;search&gt;</button>
                 <button class="tag-toggle" type="button" data-spec-item="@container">@container</button>
-                <button class="tag-toggle" type="button" data-spec-item=":has()">:has()</button>
-                <button class="tag-toggle" type="button" data-spec-item="color-mix()">color-mix()</button>
-                <button class="tag-toggle" type="button" data-spec-item="Object.groupBy">Object.groupBy</button>
-                <button class="tag-toggle" type="button" data-spec-item="Set.intersection">Set.intersection</button>
+                <button class="tag-toggle" type="button" data-spec-item="Anchor Pos">Anchor Pos</button>
+                <button class="tag-toggle" type="button" data-spec-item="CSS if()">CSS if()</button>
+                <button class="tag-toggle" type="button" data-spec-item="Temporal">Temporal</button>
+                <button class="tag-toggle" type="button" data-spec-item="RegExp.escape">RegExp.escape</button>
               </div>
 
               <div class="output-grid">
                 <div class="mini-stat">
-                  <div class="mini-stat-label">Intersection with Preset</div>
+                  <div class="mini-stat-label">Common (intersection)</div>
                   <div id="set-intersection-out" class="mini-stat-val">—</div>
                 </div>
                 <div class="mini-stat">
-                  <div class="mini-stat-label">Missing from Preset</div>
+                  <div class="mini-stat-label">Missing (difference)</div>
                   <div id="set-difference-out" class="mini-stat-val">—</div>
                 </div>
                 <div class="mini-stat">
@@ -391,22 +584,22 @@ dialog.showModal();
               </div>
             </article>
 
-            <!-- Card 2: Custom Element + Shadow DOM + structuredClone + Intl -->
+            <!-- Card 4: Custom Element + Shadow DOM + structuredClone + Intl -->
             <article class="lab-card">
               <div class="card-head">
                 <div>
-                  <span class="spec-label">WHATWG · Custom Elements &amp; Shadow DOM</span>
-                  <h3 class="card-title">&lt;spec-badge&gt; Web Component + Intl</h3>
+                  <span class="spec-label">WHATWG · Web Components &amp; Intl</span>
+                  <h3 class="card-title">&lt;spec-badge&gt; Custom Tag + Shadow DOM</h3>
                 </div>
               </div>
               <p class="card-desc">
-                A framework-free reusable HTML tag defined with <code>customElements.define()</code>, Shadow DOM encapsulation, <code>&lt;slot&gt;</code>, and reactive <code>observedAttributes</code>.
+                React ya Vue ke bina apna khud ka reusable HTML tag (<code>&lt;spec-badge&gt;</code>) banayein — isolated CSS Shadow DOM, <code>structuredClone()</code> deep copy, aur <code>Intl</code> formatting ke saath.
               </p>
 
               <div class="btn-row">
                 <spec-badge id="live-spec-badge" standard="WHATWG">HTML Living Standard</spec-badge>
                 <button id="cycle-badge-btn" class="btn btn-primary" type="button">
-                  Mutate via structuredClone()
+                  Switch Standard
                 </button>
               </div>
 
@@ -429,13 +622,90 @@ customElements.define('spec-badge', SpecBadge);</pre>
             </article>
           </div>
         </section>
+
+        <!-- ==================== PANEL 4: COMMUNITY & GITHUB ISSUES ==================== -->
+        <section id="panel-community" class="lab-panel" role="tabpanel" aria-labelledby="tab-community" hidden>
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-heading">Live GitHub Issues &amp; Community Contribution Lab</h2>
+              <p class="panel-sub">Duniya ke sabse latest open spec issues (<code>whatwg/html</code>, <code>w3c/csswg-drafts</code>, <code>tc39/ecma262</code>) ko phone se test karein aur community ko real-world feedback dekar help karein.</p>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Repro 1: WHATWG #13510 -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">Mobile Repro · whatwg/html#13510</span>
+                  <h3 class="card-title">Clipped Container Lazy-Load Test</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Is issue par discussion hai ki agar koi element <code>overflow: hidden</code> container ke bahar clip ho, toh browser uski visibility kab detect karta hai. Niche button dabake apne mobile browser ka behavior dekhein:
+              </p>
+              <div id="repro-clip-box" class="clipped-repro-box">
+                <strong>Overflow: Hidden Container</strong>
+                <div id="repro-clip-target" class="clipped-repro-inner">
+                  Main clipped zone ke andar hoon — expand hone par visible ho jaunga!
+                </div>
+              </div>
+              <div class="btn-row">
+                <button id="toggle-clip-btn" class="btn btn-primary" type="button">Clip Box Expand Karein</button>
+              </div>
+              <p id="repro-clip-result" class="result-banner" aria-live="polite"></p>
+            </article>
+
+            <!-- Repro 2: TC39 #4108 + How to Contribute -->
+            <article class="lab-card">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">Mobile Repro · tc39/ecma262#4108</span>
+                  <h3 class="card-title">Promise Combinator + Community Help Guide</h3>
+                </div>
+              </div>
+              <p class="card-desc">
+                Apne phone ke JS engine par <code>Promise.all</code> callback edge-case test karein — aur dekhein ki aap GitHub standards community ki madad kaise kar sakte ho:
+              </p>
+              <div class="btn-row">
+                <button id="run-promise-repro-btn" class="btn btn-warm" type="button">Run TC39 #4108 Test</button>
+              </div>
+              <p id="promise-repro-out" class="result-banner" aria-live="polite">Button dabake apne browser engine ka result dekhein.</p>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Aap Community Ki Help Kaise Kar Sakte Ho?</div>
+                <p class="card-desc" style="margin-block-start: 0.35rem;">
+                  1. Upar Checkup ya Repro test chalayein aur dekhein Android Chrome vs Safari par kya difference aata hai.<br />
+                  2. Niche issue link kholkar apna <strong>Browser Name + Version + Mobile OS</strong> aur exact behavior comment karein.<br />
+                  3. Chote minimal HTML repro banake spec authors ko real mobile bug dikhane me help karein!
+                </p>
+              </div>
+            </article>
+
+            <!-- Live GitHub Issues Feed -->
+            <article class="lab-card is-wide">
+              <div class="card-head">
+                <div>
+                  <span class="spec-label">GitHub Standards Tracker · Dec 2026</span>
+                  <h3 class="card-title">WHATWG, W3C &amp; TC39 Ke Latest Open Issues</h3>
+                </div>
+                <button id="fetch-live-issues-btn" class="btn btn-primary" type="button">
+                  Refresh Live from GitHub API
+                </button>
+              </div>
+              <p id="live-fetch-status" class="card-desc">
+                Niche real open GitHub issues listed hain (updated Dec 2026). Chahein toh "Refresh Live" dabake GitHub API se abhi ka live feed bhi pull kar sakte ho.
+              </p>
+              <div id="community-issue-list" class="issue-list"></div>
+            </article>
+          </div>
+        </section>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="shell footer-bar">
-        <span>Modern Web Lab • Standard multi-file HTML / CSS / ES Modules</span>
-        <span>Ready for GitHub Pages, Acode, and Termux <code>http.server</code></span>
+        <span>Modern Web Lab • WHATWG · W3C · TC39 (Zero-Build Standard Project)</span>
+        <span>Mobile-tested • GitHub Pages, Acode &amp; Termux ready</span>
       </div>
     </footer>
   </div>
@@ -444,26 +714,43 @@ customElements.define('spec-badge', SpecBadge);</pre>
   <div id="auto-menu-popover" class="popover-auto-card" popover="auto">
     <strong>Native Auto Popover</strong>
     <p class="card-desc" style="margin-block: 0.4rem 0.75rem;">
-      Rendered in the browser top layer using <code>popover="auto"</code>. Tap anywhere outside or press <kbd>Esc</kbd> to dismiss.
+      <code>popover="auto"</code> top-layer me open hota hai — bahar tap ya <kbd>Esc</kbd> dabane par khud band ho jata hai.
     </p>
     <button class="btn" type="button" popovertarget="auto-menu-popover" popovertargetaction="hide">
       Close Popover
     </button>
   </div>
 
-  <div id="manual-toast" class="popover-toast" popover="manual" role="status">
-    Manual Popover Toast — stays visible until closed or timed out.
+  <div id="hint-info-popover" class="popover-auto-card" popover="hint">
+    <strong>popover="hint" (2025–2026 Standard)</strong>
+    <p class="card-desc" style="margin-block: 0.4rem 0.75rem;">
+      Yeh ephemeral tooltip/hint popover baaki khule hue <code>auto</code> popovers ko bina close kiye upar dikh sakta hai!
+    </p>
+    <button class="btn" type="button" popovertarget="hint-info-popover" popovertargetaction="hide">
+      Close Hint
+    </button>
   </div>
 
-  <!-- Native WHATWG <dialog> Modal -->
-  <dialog id="spec-dialog" class="native-dialog" aria-labelledby="dialog-heading">
-    <h2 id="dialog-heading" class="card-title">Log a Web Standard Note</h2>
-    <p class="card-desc">Background page is locked with <code>inert</code> while this native modal is open.</p>
+  <div id="anchored-tip-popover" class="anchor-floating-tip" popover="auto">
+    <strong>CSS Anchored Tooltip!</strong>
+    <p class="card-desc" style="margin-block: 0.3rem 0;">
+      <code>position-anchor: --lab-anchor</code> se is button ke niche CSS ne khud position kiya hai.
+    </p>
+  </div>
+
+  <div id="manual-toast" class="popover-toast" popover="manual" role="status">
+    Manual Popover Toast — jab tak close ya timeout na ho tab tak dikhega.
+  </div>
+
+  <!-- Native WHATWG <dialog closedby="any"> Modal -->
+  <dialog id="spec-dialog" class="native-dialog" closedby="any" aria-labelledby="dialog-heading">
+    <h2 id="dialog-heading" class="card-title">Web Standard Note Save Karein</h2>
+    <p class="card-desc"><code>closedby="any"</code> ki wajah se bahar tap ya <kbd>Esc</kbd> se close hoga, aur piche page <code>inert</code> se locked hai.</p>
 
     <form id="dialog-form" method="dialog" class="dialog-form">
       <label>
         <span class="spec-label">Feature Name</span>
-        <input class="input-field" name="specName" type="text" required placeholder="e.g. Popover API or @container" />
+        <input class="input-field" name="specName" type="text" required placeholder="e.g. commandfor ya Temporal API" />
       </label>
       <div class="btn-row" style="justify-content: flex-end;">
         <button id="cancel-dialog-btn" class="btn" type="button">Cancel</button>

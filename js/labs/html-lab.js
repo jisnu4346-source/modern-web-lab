@@ -1,21 +1,45 @@
 /**
- * WHATWG HTML Living Standard Interactive Lab
- * Covers: <dialog> modal + returnValue + inert, Popover API, and <search> filtering
+ * WHATWG HTML Living Standard Interactive Lab (Hinglish Edition)
+ * Covers: Invoker Commands (commandfor/command), Popover API (auto/hint/manual),
+ * <dialog closedby="any"> + inert, Customizable <select>, and <search> + <details name>
  */
 
 export function initHtmlLab() {
   const modal = document.getElementById('spec-dialog');
   const openModalBtn = document.getElementById('open-dialog-btn');
+  const invokerDialogBtn = document.getElementById('invoker-dialog-btn');
   const cancelDialogBtn = document.getElementById('cancel-dialog-btn');
   const dialogForm = document.getElementById('dialog-form');
   const dialogOutput = document.getElementById('dialog-result');
+  const invokerStatus = document.getElementById('invoker-status');
   const appShell = document.getElementById('app-main');
 
-  if (modal && openModalBtn && dialogForm && dialogOutput) {
-    openModalBtn.addEventListener('click', () => {
-      // Lock background via WHATWG `inert` attribute during modal interaction
-      if (appShell) appShell.inert = true;
-      modal.showModal();
+  const hasInvokerCommands = 'commandForElement' in HTMLButtonElement.prototype;
+  const hasClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
+
+  if (invokerStatus) {
+    invokerStatus.textContent = hasInvokerCommands
+      ? '✓ Aapke browser me native commandfor/command active hai (zero-JS dialog open!).'
+      : '○ Is browser me commandfor abhi nahi hai — JS fallback chal raha hai.';
+  }
+
+  const openModalWithInert = () => {
+    if (!modal) return;
+    if (appShell) appShell.inert = true;
+    if (!modal.open) modal.showModal();
+  };
+
+  if (modal && dialogForm && dialogOutput) {
+    openModalBtn?.addEventListener('click', openModalWithInert);
+
+    // Agar browser native commandfor support karta hai toh woh khud modal kholega;
+    // warna fallback handler modal open karega.
+    invokerDialogBtn?.addEventListener('click', () => {
+      if (!hasInvokerCommands) {
+        openModalWithInert();
+      } else if (appShell) {
+        appShell.inert = true;
+      }
     });
 
     cancelDialogBtn?.addEventListener('click', () => {
@@ -24,16 +48,29 @@ export function initHtmlLab() {
 
     modal.addEventListener('close', () => {
       if (appShell) appShell.inert = false;
-      const value = modal.returnValue || 'dismissed';
+      const value = modal.returnValue || 'light-dismiss';
       const titleInput = dialogForm.elements.namedItem('specName');
       const specName = titleInput?.value?.trim();
 
       if (value === 'saved' && specName) {
-        dialogOutput.textContent = `Saved via <dialog> form: "${specName}" (returnValue="${value}").`;
+        dialogOutput.textContent = `Dialog se save hua: "${specName}" (returnValue="${value}", closedBy=${hasClosedBy ? 'supported' : 'fallback'}).`;
       } else {
-        dialogOutput.textContent = `Dialog closed with returnValue="${value}".`;
+        dialogOutput.textContent = `Dialog band hua — returnValue="${value}" (bahar click ya Esc se bhi close test kar sakte ho).`;
       }
     });
+  }
+
+  // Customizable <select> readout
+  const customSelect = document.getElementById('custom-spec-select');
+  const selectOut = document.getElementById('custom-select-out');
+  if (customSelect && selectOut) {
+    const supportsBaseSelect = typeof CSS !== 'undefined' && CSS.supports('appearance: base-select');
+    const updateSelect = () => {
+      const mode = supportsBaseSelect ? 'appearance: base-select active' : 'native OS picker fallback';
+      selectOut.textContent = `Selected: "${customSelect.value}" (${mode})`;
+    };
+    customSelect.addEventListener('change', updateSelect);
+    updateSelect();
   }
 
   // Native <search> landmark live filter for exclusive <details name="whatwg-faq">
@@ -54,7 +91,7 @@ export function initHtmlLab() {
       }
 
       if (matchCount) {
-        matchCount.textContent = `${visible}/${items.length} specs`;
+        matchCount.textContent = `${visible}/${items.length} specs dikh rahe hain`;
       }
     };
 
@@ -62,7 +99,7 @@ export function initHtmlLab() {
     updateFilter();
   }
 
-  // Manual Popover Toast auto-hide helper (optional progressive enhancement)
+  // Manual Popover Toast auto-hide helper
   const toast = document.getElementById('manual-toast');
   const toastBtn = document.getElementById('show-toast-btn');
   let toastTimer = null;

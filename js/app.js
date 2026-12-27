@@ -1,10 +1,11 @@
 import { initHtmlLab } from './labs/html-lab.js';
 import { initCssLab } from './labs/css-lab.js';
 import { initJsLab } from './labs/js-lab.js';
+import { initCommunityLab } from './labs/community-lab.js';
 
 /**
- * Live Browser Feature Checkup
- * Runs directly on the user's device browser (mobile or desktop)
+ * Live Browser Feature Checkup (WHATWG + W3C + TC39)
+ * Seedha aapke mobile/desktop browser me 2025-2026 standards check karta hai
  */
 function runBrowserCheckup() {
   const checks = [
@@ -13,8 +14,16 @@ function runBrowserCheckup() {
       ok: 'popover' in HTMLElement.prototype
     },
     {
-      label: '<dialog>',
-      ok: typeof HTMLDialogElement !== 'undefined'
+      label: 'commandfor',
+      ok: 'commandForElement' in HTMLButtonElement.prototype
+    },
+    {
+      label: '<dialog closedby>',
+      ok: typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype
+    },
+    {
+      label: 'base-select',
+      ok: typeof CSS !== 'undefined' && CSS.supports('appearance: base-select')
     },
     {
       label: 'inert',
@@ -29,24 +38,40 @@ function runBrowserCheckup() {
       ok: typeof CSS !== 'undefined' && CSS.supports('selector(:has(*))')
     },
     {
-      label: 'color-mix()',
-      ok: typeof CSS !== 'undefined' && CSS.supports('color: color-mix(in oklch, red, blue)')
+      label: 'Anchor Pos',
+      ok: typeof CSS !== 'undefined' && CSS.supports('anchor-name: --a')
     },
     {
-      label: 'light-dark()',
-      ok: typeof CSS !== 'undefined' && CSS.supports('color: light-dark(white, black)')
+      label: 'CSS if()',
+      ok: typeof CSS !== 'undefined' && CSS.supports('padding: if(style(--a: 1): 1px; else: 2px)')
+    },
+    {
+      label: 'sibling-index()',
+      ok: typeof CSS !== 'undefined' && CSS.supports('z-index: sibling-index()')
+    },
+    {
+      label: 'color-mix()',
+      ok: typeof CSS !== 'undefined' && CSS.supports('color: color-mix(in oklch, red, blue)')
     },
     {
       label: 'View Transitions',
       ok: typeof document.startViewTransition === 'function'
     },
     {
-      label: 'Object.groupBy',
-      ok: typeof Object.groupBy === 'function'
+      label: 'Iterator Helpers',
+      ok: typeof Iterator !== 'undefined' && typeof Iterator.from === 'function'
     },
     {
-      label: 'Set.intersection',
-      ok: typeof Set.prototype.intersection === 'function'
+      label: 'RegExp.escape()',
+      ok: typeof RegExp.escape === 'function'
+    },
+    {
+      label: 'Error.isError()',
+      ok: typeof Error.isError === 'function'
+    },
+    {
+      label: 'Temporal API',
+      ok: typeof Temporal !== 'undefined'
     }
   ];
 
@@ -173,4 +198,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initHtmlLab();
   initCssLab();
   initJsLab();
+  initCommunityLab();
 });
